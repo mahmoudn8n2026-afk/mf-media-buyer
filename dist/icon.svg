@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="128" fill="#0B0B0B" />
+  <circle cx="256" cy="256" r="210" fill="none" stroke="#27272A" stroke-width="8" stroke-dasharray="12 12" />
+  <!-- Center stylized logo -->
+  <path d="M 256 70 L 410 400 L 330 400 L 256 240 L 182 400 L 102 400 Z" fill="#F4F4F5" />
+  <polygon points="256,290 205,400 307,400" fill="#F59E0B" />
+  <!-- Inner ring -->
+  <circle cx="256" cy="256" r="80" fill="none" stroke="#F59E0B" stroke-width="4" opacity="0.3" />
+</svg>

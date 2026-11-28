@@ -1,0 +1,23 @@
+{
+  "name": "mf-media-buyer",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "M.F. Media-buyer - أكاديمية التسويق الإلكتروني وإعلانات ميتا",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "canvas-confetti": "^1.9.4",
+    "lucide-react": "^1.16.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.3.7"
+  }
+}

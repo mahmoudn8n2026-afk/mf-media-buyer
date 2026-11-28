@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0B0B0B;
+  --card: #131316;
+  --card2: #1B1B20;
+  --card-hover: #1F1F26;
+  --line: #24242A;
+  --line-strong: #383842;
+  --amber: #F59E0B;
+  --amber-hover: #D97706;
+  --amber-soft: rgba(245, 158, 11, 0.10);
+  --amber-border: rgba(245, 158, 11, 0.35);
+  --ink: #F4F4F5;
+  --ink2: #A1A1AA;
+  --faint: #71717A;
+  --green: #10B981;
+  --green-soft: rgba(16, 185, 129, 0.12);
+  --red: #EF4444;
+  --red-soft: rgba(239, 68, 68, 0.12);
+  --blue: #3B82F6;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans Arabic', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+.font-latin {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #27272A;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--amber);
+}
+
+/* Academy Design System Elements */
+
+.metricline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.metricline .m {
+  background: var(--card2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  text-align: center;
+}
+.metricline .m b {
+  display: block;
+  font-size: 1.15rem;
+  color: var(--amber);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  direction: ltr;
+}
+.metricline .m span {
+  display: block;
+  color: var(--faint);
+  font-size: 0.82rem;
+  margin-top: 4px;
+}
+
+/* Formulas */
+.formula-box {
+  background: var(--card2);
+  border: 1px solid var(--amber-border);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin: 20px 0;
+  position: relative;
+  overflow: hidden;
+}
+.formula-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--amber);
+}
+.formula-box .title {
+  color: var(--amber);
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.formula-box .equation {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--ink);
+  direction: ltr;
+  text-align: left;
+  background: rgba(0,0,0,0.3);
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin: 8px 0;
+  border: 1px dashed var(--line-strong);
+}
+.formula-box .example {
+  color: var(--ink2);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+
+/* Flow steps */
+.mflow {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0;
+}
+@media (min-width: 640px) {
+  .mflow {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+.mflow .step {
+  flex: 1;
+  background: var(--card2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 12px;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+.mflow .step.active {
+  border-color: var(--amber);
+  background: var(--amber-soft);
+}
+.mflow .step b {
+  display: block;
+  color: var(--amber);
+  font-size: 0.95rem;
+}
+.mflow .step span {
+  display: block;
+  color: var(--faint);
+  font-size: 0.82rem;
+  margin-top: 3px;
+}
+.mflow .arrow {
+  color: var(--amber);
+  font-weight: 900;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Diagnostic Comparison */
+.diagnose {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+.diagnose .d {
+  background: var(--card2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  line-height: 1.65;
+}
+.diagnose .d.problem {
+  border-right: 4px solid var(--red);
+}
+.diagnose .d.solution {
+  border-right: 4px solid var(--green);
+}
+.diagnose .d b {
+  display: block;
+  color: var(--amber);
+  margin-bottom: 6px;
+  font-size: 0.98rem;
+}
+.diagnose .d span {
+  color: var(--ink2);
+  font-size: 0.92rem;
+}
+
+/* UTM tags */
+.utm-tag {
+  direction: ltr;
+  display: inline-flex;
+  flex-direction: column;
+  background: var(--card2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 12px;
+  text-align: center;
+  margin: 4px;
+}
+.utm-tag b {
+  color: var(--amber);
+  font-size: 0.88rem;
+}
+.utm-tag span {
+  color: var(--faint);
+  font-size: 0.74rem;
+  direction: rtl;
+}
+
+/* Good vs Bad lane */
+.lane {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  margin: 12px 0;
+  background: var(--card);
+}
+.lane.strong {
+  border-left: 4px solid var(--green);
+}
+.lane.weak {
+  border-left: 4px solid var(--red);
+}
+.lane .lt {
+  display: block;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+.lane.strong .lt { color: var(--green); }
+.lane.weak .lt { color: var(--red); }
+.lane .lnote {
+  color: var(--ink2);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+/* Bottom safe area on modern phones (iOS notch/home indicator) */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 24px);
+}
