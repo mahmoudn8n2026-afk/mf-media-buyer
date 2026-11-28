@@ -25,24 +25,24 @@ export default function PlatformsHub() {
 
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
-      {/* Hero Header with subtle gradient */}
-      <div className="p-6 sm:p-10 rounded-3xl bg-gradient-to-br from-[#181820] via-[#121217] to-[#0A0A0D] border border-[#2D2D38] relative overflow-hidden shadow-2xl">
+      {/* Hero Header */}
+      <div className="p-5 sm:p-8 rounded-3xl bg-gradient-to-br from-[#181820] via-[#121217] to-[#0A0A0D] border border-[#2D2D38] relative overflow-hidden shadow-2xl">
         <div className="absolute top-0 right-0 w-80 h-80 bg-[#3B82F6]/10 rounded-full blur-3xl -z-10 pointer-events-none" />
         
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#3B82F6]/15 border border-[#3B82F6]/35 text-xs font-bold text-[#60A5FA] mb-3.5">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#3B82F6]/15 border border-[#3B82F6]/35 text-xs font-bold text-[#60A5FA] mb-3.5 font-heading">
           <Globe className="w-4 h-4" />
-          <span>أطلس المنصات الإعلانية ومصطلحات 2026</span>
+          <span>أطلس المنصات الإعلانية ومصطلحات السوق 2026</span>
         </div>
         
         <h1 className="text-2xl sm:text-4xl font-black text-white font-heading">
-          دليل المنصات الخمس الكبرى: <span className="text-[#F59E0B]">مصطلحات، أسرار، وتحديثات</span>
+          دليل المنصات الخمس الكبرى: <span className="text-[#F59E0B]">مصطلحات وأسرار الميديا باير</span>
         </h1>
-        <p className="text-sm text-[#D4D4D8] mt-2.5 max-w-3xl leading-relaxed">
-          تبويب منفصل لكل منصة إعلانية (فيسبوك، إنستغرام، تيك توك، سناب شات، جوجل) يضم جميع المصطلحات والاختصارات الفنية الخاصة بها، وفلسفة الخوارزمية، وآخر تحديثات عام 2026 لتفهم الفروق الجوهرية بينها وتتقنها كالمحترفين.
+        <p className="text-xs sm:text-sm text-[#D4D4D8] mt-2.5 max-w-3xl leading-relaxed">
+          تبويب منفصل لكل منصة إعلانية (فيسبوك، إنستغرام، تيك توك، سناب شات، جوجل) يضم جميع المصطلحات والاختصارات الدارجة في الوكالات، وفلسفة الخوارزمية، وآخر تحديثات 2026.
         </p>
 
-        {/* 5 Platforms Switcher Tabs */}
-        <div className="flex bg-[#0D0D11] p-1.5 rounded-2xl border border-[#242430] mt-6 overflow-x-auto gap-1.5 shadow-inner">
+        {/* 5 Platforms Switcher Grid (Zero Overlap in RTL) */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 mt-6">
           {platformKeys.map((key) => {
             const p = platformsData[key];
             const isActive = activePlatform === key;
@@ -54,13 +54,13 @@ export default function PlatformsHub() {
                   setSearchTerm('');
                   setExpandedTerm(null);
                 }}
-                className={`flex-1 min-w-[130px] sm:min-w-0 py-3 px-3.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition-all font-heading ${
+                className={`w-full py-3 px-3 rounded-2xl text-xs sm:text-sm font-black flex items-center justify-center gap-2 transition-all font-heading cursor-pointer border ${
                   isActive
-                    ? 'shadow-lg scale-100'
-                    : 'text-[#A1A1AA] hover:text-white hover:bg-[#181822]'
+                    ? 'shadow-xl scale-[1.02] border-white/20'
+                    : 'text-[#D4D4D8] bg-[#14141A] border-[#252532] hover:text-white hover:bg-[#1A1A22]'
                 }`}
                 style={{
-                  backgroundColor: isActive ? p.badgeColor : 'transparent',
+                  backgroundColor: isActive ? p.badgeColor : undefined,
                   color: isActive && (key === 'snapchat' || key === 'tiktok') ? '#000000' : isActive ? '#FFFFFF' : undefined
                 }}
               >
@@ -77,10 +77,10 @@ export default function PlatformsHub() {
       </div>
 
       {/* Dynamic Animated Content Container */}
-      <div key={activePlatform} className="anim-enter space-y-8">
+      <div key={activePlatform} className="anim-enter space-y-7">
         {/* Active Platform Banner & Overview */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-[#131318] border border-[#272732] space-y-5 shadow-lg">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="p-5 sm:p-8 rounded-3xl bg-[#131318] border border-[#272732] space-y-5 shadow-lg">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-3">
                 <span 
@@ -91,17 +91,17 @@ export default function PlatformsHub() {
                   {current.name}
                 </h2>
               </div>
-              <p className="text-sm text-[#F59E0B] font-bold mt-1 font-heading">
+              <p className="text-xs sm:text-sm text-[#F59E0B] font-bold mt-1.5 font-heading">
                 {current.tagline}
               </p>
             </div>
 
-            <span className="text-xs px-3.5 py-1.5 rounded-full bg-[#1A1A22] border border-[#2C2C38] text-white font-latin font-bold">
+            <span className="self-start sm:self-auto text-xs px-3.5 py-1.5 rounded-full bg-[#1A1A22] border border-[#2C2C38] text-white font-latin font-bold">
               {current.terms.length} مصطلحاً متخصصاً
             </span>
           </div>
 
-          <p className="text-sm sm:text-base text-[#E4E4E7] leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#E4E4E7] leading-relaxed">
             {current.summary}
           </p>
 
@@ -111,7 +111,7 @@ export default function PlatformsHub() {
               <Zap className="w-4 h-4" />
               <span>فلسفة ومايند سيت المنصة (The Platform Mindset):</span>
             </div>
-            <p className="text-sm text-[#F4F4F5] leading-relaxed font-medium">
+            <p className="text-xs sm:text-sm text-[#F4F4F5] leading-relaxed font-medium">
               "{current.coreMindset}"
             </p>
           </div>
@@ -150,7 +150,7 @@ export default function PlatformsHub() {
             <div>
               <h3 className="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2 font-heading">
                 <Cpu className="w-5 h-5 text-[#10B981]" />
-                <span>قاموس مصطلحات واختصارات {current.name.split(' ')[0]}</span>
+                <span>قاموس ومصطلحات {current.name.split(' ')[0]} الدارجة في السوق</span>
               </h3>
               <p className="text-xs text-[#A1A1AA] mt-0.5">
                 كل ما تحتاجه من رموز واختصارات وأدوات المنصة مع شروحاتها العملية
@@ -170,7 +170,7 @@ export default function PlatformsHub() {
             </div>
           </div>
 
-          {/* Terms Accordion / Cards */}
+          {/* Terms Cards */}
           <div className="grid grid-cols-1 gap-3.5">
             {filteredTerms.length > 0 ? (
               filteredTerms.map((t, idx) => {
@@ -184,7 +184,7 @@ export default function PlatformsHub() {
                       onClick={() => setExpandedTerm(isExpanded ? null : idx)}
                       className="flex items-start justify-between gap-3 cursor-pointer"
                     >
-                      <div className="space-y-1">
+                      <div className="space-y-1.5 flex-1">
                         <div className="flex flex-wrap items-center gap-2.5">
                           <span className="font-latin text-sm sm:text-base font-extrabold text-white">
                             {t.term}
@@ -200,7 +200,7 @@ export default function PlatformsHub() {
                               {t.abbr}
                             </span>
                           )}
-                          <span className="text-xs sm:text-sm text-[#A1A1AA] font-bold font-heading">
+                          <span className="text-xs sm:text-sm text-[#F59E0B] font-bold font-heading">
                             ({t.trans})
                           </span>
                         </div>
