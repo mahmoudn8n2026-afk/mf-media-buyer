@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { 
   Sparkles, Search, Layers, Zap, Info, ShieldCheck, 
-  ExternalLink, CheckCircle, ChevronDown, ChevronUp, Cpu
+  ExternalLink, CheckCircle, ChevronDown, ChevronUp, Cpu, Globe
 } from 'lucide-react';
 import { platformsData } from '../data/platformsData';
 
@@ -24,25 +24,25 @@ export default function PlatformsHub() {
   });
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-200">
-      {/* Hero Header */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#16161A] via-[#121215] to-[#0D0D0F] border border-[#27272A] relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-[#F59E0B]/10 rounded-full blur-3xl -z-10 pointer-events-none" />
+    <div className="space-y-8 animate-in fade-in duration-300">
+      {/* Hero Header with subtle gradient */}
+      <div className="p-6 sm:p-10 rounded-3xl bg-gradient-to-br from-[#181820] via-[#121217] to-[#0A0A0D] border border-[#2D2D38] relative overflow-hidden shadow-2xl">
+        <div className="absolute top-0 right-0 w-80 h-80 bg-[#3B82F6]/10 rounded-full blur-3xl -z-10 pointer-events-none" />
         
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F59E0B]/10 border border-[#F59E0B]/30 text-xs font-bold text-[#F59E0B] mb-3">
-          <Layers className="w-3.5 h-3.5" />
-          أطلس المنصات الإعلانية ومصطلحات 2026
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#3B82F6]/15 border border-[#3B82F6]/35 text-xs font-bold text-[#60A5FA] mb-3.5">
+          <Globe className="w-4 h-4" />
+          <span>أطلس المنصات الإعلانية ومصطلحات 2026</span>
         </div>
         
-        <h1 className="text-2xl sm:text-3xl font-black text-white">
+        <h1 className="text-2xl sm:text-4xl font-black text-white font-heading">
           دليل المنصات الخمس الكبرى: <span className="text-[#F59E0B]">مصطلحات، أسرار، وتحديثات</span>
         </h1>
-        <p className="text-xs sm:text-sm text-[#A1A1AA] mt-2 max-w-3xl leading-relaxed">
-          تبويب منفصل لكل منصة إعلانية (فيسبوك، إنستغرام، تيك توك، سناب شات، جوجل) يضم جميع المصطلحات والاختصارات الفنية الخاصة بها، وفلسفة الخوارزمية، وآخر تحديثات عام 2026 لتفهم الفروق الجوهرية بينها.
+        <p className="text-sm text-[#D4D4D8] mt-2.5 max-w-3xl leading-relaxed">
+          تبويب منفصل لكل منصة إعلانية (فيسبوك، إنستغرام، تيك توك، سناب شات، جوجل) يضم جميع المصطلحات والاختصارات الفنية الخاصة بها، وفلسفة الخوارزمية، وآخر تحديثات عام 2026 لتفهم الفروق الجوهرية بينها وتتقنها كالمحترفين.
         </p>
 
         {/* 5 Platforms Switcher Tabs */}
-        <div className="flex bg-[#0B0B0B]/80 p-1.5 rounded-2xl border border-[#24242A] mt-6 overflow-x-auto gap-1">
+        <div className="flex bg-[#0D0D11] p-1.5 rounded-2xl border border-[#242430] mt-6 overflow-x-auto gap-1.5 shadow-inner">
           {platformKeys.map((key) => {
             const p = platformsData[key];
             const isActive = activePlatform === key;
@@ -54,10 +54,10 @@ export default function PlatformsHub() {
                   setSearchTerm('');
                   setExpandedTerm(null);
                 }}
-                className={`flex-1 min-w-[130px] sm:min-w-0 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all ${
+                className={`flex-1 min-w-[130px] sm:min-w-0 py-3 px-3.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition-all font-heading ${
                   isActive
-                    ? 'text-black shadow-lg'
-                    : 'text-[#A1A1AA] hover:text-white hover:bg-[#18181B]'
+                    ? 'shadow-lg scale-100'
+                    : 'text-[#A1A1AA] hover:text-white hover:bg-[#181822]'
                 }`}
                 style={{
                   backgroundColor: isActive ? p.badgeColor : 'transparent',
@@ -76,150 +76,153 @@ export default function PlatformsHub() {
         </div>
       </div>
 
-      {/* Active Platform Banner & Overview */}
-      <div className="p-6 rounded-3xl bg-[#131316] border border-[#27272A] space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div className="flex items-center gap-2.5">
-              <span 
-                className="w-3.5 h-3.5 rounded-full inline-block"
-                style={{ backgroundColor: current.badgeColor }}
-              />
-              <h2 className="text-xl sm:text-2xl font-black text-white">
-                {current.name}
-              </h2>
-            </div>
-            <p className="text-xs sm:text-sm text-[#F59E0B] font-bold mt-1">
-              {current.tagline}
-            </p>
-          </div>
-
-          <span className="text-xs px-3 py-1 rounded-full bg-[#1A1A20] border border-[#2A2A32] text-[#A1A1AA] font-latin">
-            {current.terms.length} مصطلحاً متخصصاً
-          </span>
-        </div>
-
-        <p className="text-xs sm:text-sm text-[#D4D4D8] leading-relaxed">
-          {current.summary}
-        </p>
-
-        {/* Core Mindset Callout */}
-        <div className="p-4 rounded-2xl bg-[#18181D] border-r-4 border-[#F59E0B] border border-[#26262B]">
-          <div className="flex items-center gap-2 text-xs font-bold text-[#F59E0B] mb-1">
-            <Zap className="w-4 h-4" />
-            فلسفة ومايند سيت المنصة (The Platform Mindset):
-          </div>
-          <p className="text-xs sm:text-sm text-[#F4F4F5] leading-relaxed">
-            {current.coreMindset}
-          </p>
-        </div>
-      </div>
-
-      {/* 2026 Latest Updates Grid */}
-      <div className="space-y-3">
-        <div className="flex items-center gap-2">
-          <Sparkles className="w-5 h-5 text-[#F59E0B]" />
-          <h3 className="text-lg font-extrabold text-white">
-            أحدث ميزات وتحديثات 2026 في {current.name.split(' ')[0]}
-          </h3>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {current.latestUpdates2026.map((update, idx) => (
-            <div 
-              key={idx}
-              className="p-4 rounded-2xl bg-[#141417] border border-[#24242A] hover:border-[#F59E0B]/50 transition-all"
-            >
-              <div className="flex items-center gap-2 text-xs font-bold text-[#F59E0B] mb-1.5">
-                <CheckCircle className="w-4 h-4 text-[#10B981]" />
-                {update.title}
+      {/* Dynamic Animated Content Container */}
+      <div key={activePlatform} className="anim-enter space-y-8">
+        {/* Active Platform Banner & Overview */}
+        <div className="p-6 sm:p-8 rounded-3xl bg-[#131318] border border-[#272732] space-y-5 shadow-lg">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div className="flex items-center gap-3">
+                <span 
+                  className="w-4 h-4 rounded-full inline-block shadow-sm animate-pulse"
+                  style={{ backgroundColor: current.badgeColor }}
+                />
+                <h2 className="text-2xl sm:text-3xl font-black text-white font-heading">
+                  {current.name}
+                </h2>
               </div>
-              <p className="text-xs text-[#A1A1AA] leading-relaxed">
-                {update.desc}
+              <p className="text-sm text-[#F59E0B] font-bold mt-1 font-heading">
+                {current.tagline}
               </p>
             </div>
-          ))}
-        </div>
-      </div>
 
-      {/* Platform Terms & Acronyms Section */}
-      <div className="space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h3 className="text-lg font-extrabold text-white flex items-center gap-2">
-              <Cpu className="w-5 h-5 text-[#10B981]" />
-              قاموس مصطلحات واختصارات {current.name.split(' ')[0]}
-            </h3>
-            <p className="text-xs text-[#71717A]">
-              كل ما تحتاجه من رموز واختصارات وأدوات المنصة مع شروحاتها العملية
+            <span className="text-xs px-3.5 py-1.5 rounded-full bg-[#1A1A22] border border-[#2C2C38] text-white font-latin font-bold">
+              {current.terms.length} مصطلحاً متخصصاً
+            </span>
+          </div>
+
+          <p className="text-sm sm:text-base text-[#E4E4E7] leading-relaxed">
+            {current.summary}
+          </p>
+
+          {/* Core Mindset Callout */}
+          <div className="p-5 rounded-2xl bg-[#181820] border-r-4 border-[#F59E0B] border border-[#282834]">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#F59E0B] mb-1.5 uppercase font-heading">
+              <Zap className="w-4 h-4" />
+              <span>فلسفة ومايند سيت المنصة (The Platform Mindset):</span>
+            </div>
+            <p className="text-sm text-[#F4F4F5] leading-relaxed font-medium">
+              "{current.coreMindset}"
             </p>
           </div>
+        </div>
 
-          {/* Search within platform terms */}
-          <div className="relative w-full sm:w-72">
-            <Search className="w-4 h-4 text-[#71717A] absolute right-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="ابحث في مصطلحات المنصة..."
-              className="w-full pl-3 pr-10 py-2 rounded-xl bg-[#141416] border border-[#24242A] focus:border-[#F59E0B] text-xs text-white placeholder-[#71717A] outline-none"
-            />
+        {/* 2026 Latest Updates Grid */}
+        <div className="space-y-4">
+          <div className="flex items-center gap-2.5">
+            <Sparkles className="w-5 h-5 text-[#F59E0B]" />
+            <h3 className="text-lg sm:text-xl font-extrabold text-white font-heading">
+              أحدث ميزات وتحديثات 2026 في {current.name.split(' ')[0]}
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {current.latestUpdates2026.map((update, idx) => (
+              <div 
+                key={idx}
+                className="p-5 rounded-2xl bg-[#14141A] border border-[#262632] interactive-card"
+              >
+                <div className="flex items-center gap-2 text-sm font-black text-[#F59E0B] mb-2 font-heading">
+                  <CheckCircle className="w-4 h-4 text-[#10B981] shrink-0" />
+                  <span>{update.title}</span>
+                </div>
+                <p className="text-xs sm:text-sm text-[#D4D4D8] leading-relaxed">
+                  {update.desc}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Terms Accordion / Cards */}
-        <div className="grid grid-cols-1 gap-3">
-          {filteredTerms.length > 0 ? (
-            filteredTerms.map((t, idx) => {
-              const isExpanded = expandedTerm === idx;
-              return (
-                <div
-                  key={idx}
-                  className="p-4 rounded-2xl bg-[#131316] border border-[#24242A] hover:border-[#383842] transition-all"
-                >
-                  <div 
-                    onClick={() => setExpandedTerm(isExpanded ? null : idx)}
-                    className="flex items-start justify-between gap-3 cursor-pointer"
+        {/* Platform Terms & Acronyms Section */}
+        <div className="space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 className="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2 font-heading">
+                <Cpu className="w-5 h-5 text-[#10B981]" />
+                <span>قاموس مصطلحات واختصارات {current.name.split(' ')[0]}</span>
+              </h3>
+              <p className="text-xs text-[#A1A1AA] mt-0.5">
+                كل ما تحتاجه من رموز واختصارات وأدوات المنصة مع شروحاتها العملية
+              </p>
+            </div>
+
+            {/* Search within platform terms */}
+            <div className="relative w-full sm:w-80">
+              <Search className="w-4 h-4 text-[#71717A] absolute right-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder="ابحث في مصطلحات المنصة..."
+                className="w-full pl-3 pr-10 py-2.5 rounded-xl bg-[#14141A] border border-[#262632] focus:border-[#F59E0B] text-xs sm:text-sm text-white placeholder-[#71717A] outline-none transition-all"
+              />
+            </div>
+          </div>
+
+          {/* Terms Accordion / Cards */}
+          <div className="grid grid-cols-1 gap-3.5">
+            {filteredTerms.length > 0 ? (
+              filteredTerms.map((t, idx) => {
+                const isExpanded = expandedTerm === idx;
+                return (
+                  <div
+                    key={idx}
+                    className="p-5 rounded-2xl bg-[#131318] border border-[#262630] interactive-card transition-all"
                   >
-                    <div className="space-y-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-latin text-sm font-extrabold text-white">
-                          {t.term}
-                        </span>
-                        {t.abbr && (
-                          <span 
-                            className="font-latin text-[11px] font-bold px-2 py-0.5 rounded-md border text-black"
-                            style={{ 
-                              backgroundColor: current.badgeColor,
-                              color: current.id === 'snapchat' || current.id === 'tiktok' ? '#000000' : '#FFFFFF'
-                            }}
-                          >
-                            {t.abbr}
+                    <div 
+                      onClick={() => setExpandedTerm(isExpanded ? null : idx)}
+                      className="flex items-start justify-between gap-3 cursor-pointer"
+                    >
+                      <div className="space-y-1">
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <span className="font-latin text-sm sm:text-base font-extrabold text-white">
+                            {t.term}
                           </span>
-                        )}
-                        <span className="text-xs text-[#A1A1AA] font-medium">
-                          ({t.trans})
-                        </span>
+                          {t.abbr && (
+                            <span 
+                              className="font-latin text-xs font-black px-2.5 py-0.5 rounded-md text-black"
+                              style={{ 
+                                backgroundColor: current.badgeColor,
+                                color: current.id === 'snapchat' || current.id === 'tiktok' ? '#000000' : '#FFFFFF'
+                              }}
+                            >
+                              {t.abbr}
+                            </span>
+                          )}
+                          <span className="text-xs sm:text-sm text-[#A1A1AA] font-bold font-heading">
+                            ({t.trans})
+                          </span>
+                        </div>
                       </div>
+
+                      <button className="text-[#71717A] hover:text-white p-1.5 rounded-lg bg-[#181820] shrink-0">
+                        {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                      </button>
                     </div>
 
-                    <button className="text-[#71717A] hover:text-white p-1">
-                      {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                    </button>
+                    <p className="text-xs sm:text-sm text-[#D4D4D8] mt-3 leading-relaxed border-t border-[#1E1E26] pt-3">
+                      {t.def}
+                    </p>
                   </div>
-
-                  <p className="text-xs sm:text-sm text-[#D4D4D8] mt-2.5 leading-relaxed">
-                    {t.def}
-                  </p>
-                </div>
-              );
-            })
-          ) : (
-            <div className="p-8 text-center text-xs text-[#71717A] rounded-2xl bg-[#141416] border border-[#24242A]">
-              لم يتم العثور على مصطلح يطابق بحثك في هذا التبويب.
-            </div>
-          )}
+                );
+              })
+            ) : (
+              <div className="p-8 text-center text-xs sm:text-sm text-[#71717A] rounded-2xl bg-[#141418] border border-[#262630]">
+                لم يتم العثور على مصطلح يطابق بحثك في هذا التبويب.
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>

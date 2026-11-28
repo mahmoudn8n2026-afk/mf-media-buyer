@@ -1,24 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0B0B0B;
-  --card: #131316;
-  --card2: #1B1B20;
-  --card-hover: #1F1F26;
-  --line: #24242A;
-  --line-strong: #383842;
+  --bg: #09090B;
+  --bg-subtle: #0F0F13;
+  --card: #131317;
+  --card-elevated: #18181E;
+  --card-hover: #1E1E26;
+  --line: #26262E;
+  --line-strong: #3A3A46;
   --amber: #F59E0B;
   --amber-hover: #D97706;
-  --amber-soft: rgba(245, 158, 11, 0.10);
+  --amber-soft: rgba(245, 158, 11, 0.12);
   --amber-border: rgba(245, 158, 11, 0.35);
-  --ink: #F4F4F5;
-  --ink2: #A1A1AA;
+  --amber-glow: rgba(245, 158, 11, 0.25);
+  --ink: #FFFFFF;
+  --ink2: #E4E4E7;
+  --ink3: #A1A1AA;
   --faint: #71717A;
   --green: #10B981;
   --green-soft: rgba(16, 185, 129, 0.12);
   --red: #EF4444;
   --red-soft: rgba(239, 68, 68, 0.12);
   --blue: #3B82F6;
+  --purple: #8B5CF6;
+  --pink: #EC4899;
 }
 
 * {
@@ -26,18 +31,35 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   padding: 0;
   background-color: var(--bg);
-  color: var(--ink);
-  font-family: 'IBM Plex Sans Arabic', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
-  line-height: 1.7;
+  color: var(--ink2);
+  font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.8;
   overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+  font-weight: 800;
 }
 
 .font-latin {
   font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+}
+
+.font-heading {
+  font-family: 'Cairo', sans-serif;
 }
 
 /* Custom Scrollbars */
@@ -49,66 +71,134 @@ body {
   background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: #27272A;
+  background: #27272E;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--amber);
 }
 
-/* Academy Design System Elements */
+/* Smooth Page & Tab Animations */
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
 
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.08);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(245, 158, 11, 0.22);
+  }
+}
+
+@keyframes shimmerBorder {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.anim-enter {
+  animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.interactive-card {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.25s ease, 
+              box-shadow 0.25s ease, 
+              background-color 0.25s ease;
+}
+
+.interactive-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(245, 158, 11, 0.45);
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6), 0 0 20px -5px rgba(245, 158, 11, 0.15);
+}
+
+.interactive-card:active {
+  transform: translateY(-1px) scale(0.995);
+}
+
+.glass-panel {
+  background: rgba(19, 19, 23, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--line);
+}
+
+/* Academy Custom Metric Lines */
 .metricline {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   gap: 12px;
-  margin: 20px 0;
+  margin: 22px 0;
 }
 .metricline .m {
-  background: var(--card2);
+  background: var(--card-elevated);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 14px 16px;
+  border-radius: 16px;
+  padding: 16px;
   text-align: center;
+  transition: all 0.2s ease;
+}
+.metricline .m:hover {
+  border-color: var(--amber-border);
+  transform: translateY(-2px);
 }
 .metricline .m b {
   display: block;
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   color: var(--amber);
   font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
   direction: ltr;
 }
 .metricline .m span {
   display: block;
-  color: var(--faint);
+  color: var(--ink3);
   font-size: 0.82rem;
   margin-top: 4px;
+  font-weight: 500;
 }
 
-/* Formulas */
+/* Formulas & Equations */
 .formula-box {
-  background: var(--card2);
+  background: linear-gradient(135deg, rgba(24, 24, 30, 0.95), rgba(15, 15, 19, 0.95));
   border: 1px solid var(--amber-border);
-  border-radius: 16px;
-  padding: 18px 20px;
-  margin: 20px 0;
+  border-radius: 18px;
+  padding: 20px 22px;
+  margin: 22px 0;
   position: relative;
   overflow: hidden;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.5);
 }
 .formula-box::before {
   content: '';
   position: absolute;
   top: 0;
   right: 0;
-  width: 4px;
+  width: 5px;
   height: 100%;
-  background: var(--amber);
+  background: linear-gradient(180deg, var(--amber), #D97706);
 }
 .formula-box .title {
   color: var(--amber);
-  font-weight: 700;
-  font-size: 1rem;
-  margin-bottom: 6px;
+  font-weight: 800;
+  font-size: 1.05rem;
+  margin-bottom: 8px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -116,20 +206,20 @@ body {
 .formula-box .equation {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
-  font-size: 1.25rem;
-  color: var(--ink);
+  font-size: 1.2rem;
+  color: #FFFFFF;
   direction: ltr;
   text-align: left;
-  background: rgba(0,0,0,0.3);
-  padding: 10px 14px;
-  border-radius: 10px;
-  margin: 8px 0;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin: 10px 0;
   border: 1px dashed var(--line-strong);
 }
 .formula-box .example {
   color: var(--ink2);
-  font-size: 0.9rem;
-  line-height: 1.6;
+  font-size: 0.92rem;
+  line-height: 1.7;
   margin-top: 8px;
 }
 
@@ -137,8 +227,8 @@ body {
 .mflow {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin: 20px 0;
+  gap: 12px;
+  margin: 24px 0;
 }
 @media (min-width: 640px) {
   .mflow {
@@ -148,31 +238,38 @@ body {
 }
 .mflow .step {
   flex: 1;
-  background: var(--card2);
+  background: var(--card-elevated);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 14px 12px;
+  border-radius: 16px;
+  padding: 16px 14px;
   text-align: center;
-  transition: all 0.2s ease;
+  transition: all 0.25s ease;
+}
+.mflow .step:hover {
+  transform: translateY(-2px);
+  border-color: var(--amber);
 }
 .mflow .step.active {
   border-color: var(--amber);
   background: var(--amber-soft);
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.15);
 }
 .mflow .step b {
   display: block;
   color: var(--amber);
-  font-size: 0.95rem;
+  font-size: 1rem;
+  font-weight: 800;
 }
 .mflow .step span {
   display: block;
-  color: var(--faint);
-  font-size: 0.82rem;
-  margin-top: 3px;
+  color: var(--ink3);
+  font-size: 0.84rem;
+  margin-top: 4px;
 }
 .mflow .arrow {
   color: var(--amber);
   font-weight: 900;
+  font-size: 1.2rem;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -182,81 +279,96 @@ body {
 .diagnose {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 14px;
-  margin: 20px 0;
+  gap: 16px;
+  margin: 22px 0;
 }
 .diagnose .d {
-  background: var(--card2);
+  background: var(--card-elevated);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 16px;
-  line-height: 1.65;
+  border-radius: 16px;
+  padding: 18px;
+  line-height: 1.7;
 }
 .diagnose .d.problem {
-  border-right: 4px solid var(--red);
+  border-right: 5px solid var(--red);
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.05), transparent);
 }
 .diagnose .d.solution {
-  border-right: 4px solid var(--green);
+  border-right: 5px solid var(--green);
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.05), transparent);
 }
 .diagnose .d b {
   display: block;
-  color: var(--amber);
-  margin-bottom: 6px;
-  font-size: 0.98rem;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+  font-weight: 800;
 }
 .diagnose .d span {
   color: var(--ink2);
-  font-size: 0.92rem;
+  font-size: 0.94rem;
 }
 
-/* UTM tags */
-.utm-tag {
-  direction: ltr;
-  display: inline-flex;
-  flex-direction: column;
-  background: var(--card2);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 8px 12px;
-  text-align: center;
-  margin: 4px;
-}
-.utm-tag b {
-  color: var(--amber);
-  font-size: 0.88rem;
-}
-.utm-tag span {
-  color: var(--faint);
-  font-size: 0.74rem;
-  direction: rtl;
-}
-
-/* Good vs Bad lane */
-.lane {
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 16px;
-  margin: 12px 0;
-  background: var(--card);
-}
-.lane.strong {
-  border-left: 4px solid var(--green);
-}
-.lane.weak {
-  border-left: 4px solid var(--red);
-}
-.lane .lt {
-  display: block;
-  font-weight: 700;
-  font-size: 0.95rem;
-  margin-bottom: 6px;
-}
-.lane.strong .lt { color: var(--green); }
-.lane.weak .lt { color: var(--red); }
-.lane .lnote {
+/* Lesson Body Typography enhancements */
+.lesson-body {
   color: var(--ink2);
-  font-size: 0.88rem;
-  line-height: 1.6;
+  line-height: 1.95;
+  font-size: 1.02rem;
+}
+
+.lesson-body h2 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-top: 1.75rem;
+  margin-bottom: 0.85rem;
+  padding-right: 12px;
+  border-right: 4px solid var(--amber);
+  line-height: 1.4;
+}
+
+.lesson-body h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--amber);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.4;
+}
+
+.lesson-body p {
+  margin-bottom: 1.2rem;
+  color: #E4E4E7;
+}
+
+.lesson-body strong, .lesson-body b {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.lesson-body ul, .lesson-body ol {
+  padding-right: 1.5rem;
+  margin-bottom: 1.25rem;
+  space-y: 0.6rem;
+}
+
+.lesson-body li {
+  margin-bottom: 0.5rem;
+  color: #D4D4D8;
+}
+
+.lesson-body li strong {
+  color: var(--amber);
+}
+
+.lesson-body blockquote {
+  background: rgba(245, 158, 11, 0.06);
+  border-right: 4px solid var(--amber);
+  padding: 14px 18px;
+  border-radius: 12px;
+  margin: 1.25rem 0;
+  color: #F4F4F5;
+  font-style: italic;
 }
 
 /* Bottom safe area on modern phones (iOS notch/home indicator) */

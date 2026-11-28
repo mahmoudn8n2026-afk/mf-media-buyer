@@ -134,7 +134,7 @@ export default function App() {
   const totalProgressPercent = Math.round((completedLessons.length / 88) * 100);
 
   return (
-    <div className="min-h-screen bg-[#0B0B0B] text-[#F4F4F5] flex flex-col font-sans selection:bg-[#F59E0B] selection:text-black">
+    <div className="min-h-screen bg-[#09090B] text-[#F4F4F5] flex flex-col font-sans selection:bg-[#F59E0B] selection:text-black">
       {/* Top Header Navbar */}
       <Navbar
         onOpenSearch={() => setIsSearchOpen(true)}
@@ -152,21 +152,23 @@ export default function App() {
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 py-6 md:py-8 mb-20 md:mb-12">
         {/* VIEW 1: LESSON READER (When a lesson is active) */}
         {currentLessonId && currentItem ? (
-          <LessonViewer
-            course={currentCourse}
-            stage={currentItem.stage}
-            lesson={currentItem.lesson}
-            isCompleted={completedLessons.includes(currentItem.lesson.id)}
-            isBookmarked={bookmarkedLessons.includes(currentItem.lesson.id)}
-            onToggleComplete={handleToggleComplete}
-            onToggleBookmark={handleToggleBookmark}
-            onPrevLesson={handlePrevLesson}
-            onNextLesson={handleNextLesson}
-            onOpenExam={(exam) => setActiveExam(exam)}
-            onBackToCourse={() => setCurrentLessonId(null)}
-          />
+          <div key={currentLessonId} className="anim-enter">
+            <LessonViewer
+              course={currentCourse}
+              stage={currentItem.stage}
+              lesson={currentItem.lesson}
+              isCompleted={completedLessons.includes(currentItem.lesson.id)}
+              isBookmarked={bookmarkedLessons.includes(currentItem.lesson.id)}
+              onToggleComplete={handleToggleComplete}
+              onToggleBookmark={handleToggleBookmark}
+              onPrevLesson={handlePrevLesson}
+              onNextLesson={handleNextLesson}
+              onOpenExam={(exam) => setActiveExam(exam)}
+              onBackToCourse={() => setCurrentLessonId(null)}
+            />
+          </div>
         ) : (
-          <>
+          <div key={activeTab} className="anim-enter">
             {/* VIEW 2: HOME OVERVIEW */}
             {activeTab === 'home' && (
               <HomeOverview
@@ -233,12 +235,12 @@ export default function App() {
             {activeTab === 'courses' && (
               <div className="space-y-6">
                 {/* Course Switcher Tabs (3 Courses) */}
-                <div className="flex bg-[#141416] p-1.5 rounded-2xl border border-[#24242A] max-w-2xl mx-auto overflow-x-auto">
+                <div className="flex bg-[#141418] p-1.5 rounded-2xl border border-[#26262E] max-w-2xl mx-auto overflow-x-auto shadow-inner">
                   <button
                     onClick={() => setCurrentCourseId('foundations')}
                     className={`flex-1 min-w-[150px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all ${
                       currentCourseId === 'foundations'
-                        ? 'bg-[#F59E0B] text-black shadow-lg shadow-[#F59E0B]/20'
+                        ? 'bg-gradient-to-r from-[#F59E0B] to-[#D97706] text-black shadow-lg shadow-[#F59E0B]/20'
                         : 'text-[#A1A1AA] hover:text-white'
                     }`}
                   >
@@ -248,7 +250,7 @@ export default function App() {
                     onClick={() => setCurrentCourseId('meta-ads')}
                     className={`flex-1 min-w-[150px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all ${
                       currentCourseId === 'meta-ads'
-                        ? 'bg-[#F59E0B] text-black shadow-lg shadow-[#F59E0B]/20'
+                        ? 'bg-gradient-to-r from-[#F59E0B] to-[#D97706] text-black shadow-lg shadow-[#F59E0B]/20'
                         : 'text-[#A1A1AA] hover:text-white'
                     }`}
                   >
@@ -258,7 +260,7 @@ export default function App() {
                     onClick={() => setCurrentCourseId('ga4-tracking')}
                     className={`flex-1 min-w-[160px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all ${
                       currentCourseId === 'ga4-tracking'
-                        ? 'bg-[#10B981] text-black shadow-lg shadow-[#10B981]/20'
+                        ? 'bg-gradient-to-r from-[#10B981] to-[#059669] text-black shadow-lg shadow-[#10B981]/20'
                         : 'text-[#A1A1AA] hover:text-white'
                     }`}
                   >
@@ -287,7 +289,7 @@ export default function App() {
             {activeTab === 'glossary' && (
               <GlossaryView preselectedTerm={selectedGlossaryTerm} />
             )}
-          </>
+          </div>
         )}
       </main>
 
