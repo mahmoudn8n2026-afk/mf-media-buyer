@@ -1,0 +1,33 @@
+{
+  "name": "M.F. Media-buyer | خريطة الميديا باير للسوق السعودي",
+  "short_name": "MF MediaBuyer",
+  "description": "تطبيق PWA تفاعلي لتعلّم الميديا باينج للسوق السعودي بموازاة كورس محمد قطب: خطة 10 أيام، خريطة تعلم، 6 أشجار تشخيص، شيت المعادلات بالريال، وسجل الحملات.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#09090B",
+  "theme_color": "#09090B",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
