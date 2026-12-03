@@ -1,0 +1,92 @@
+[
+  {
+    "id": "break_even",
+    "name": "Break-Even ROAS & CPA",
+    "arName": "نقطة التعادل (مع خيار ضريبة 15% ورجيع COD)",
+    "category": "ربحية ومالية",
+    "formula": "Net Price = Price ÷ (1 + VAT%) · Margin = Net Price - Costs · Break-Even ROAS = Price ÷ (Margin × Delivery Rate)",
+    "example": "منتج بـ 230 ريال (شامل ضريبة 15% ⬅ صافي 200 ريال). التكلفة والشحن 120 ريال ⬅ هامش 80 ريال. مع نسبة استلام COD 85% ⬅ Break-Even CPA ≈ 68 ريال قبل تكلفة المرتجع الإضافية.",
+    "lessonId": "sa-3"
+  },
+  {
+    "id": "mer",
+    "name": "MER (Blended ROAS)",
+    "arName": "مقياس كفاءة التسويق الشامل",
+    "category": "ربحية ومالية",
+    "formula": "MER = Total Store Revenue ÷ Total Ad Spend (All Platforms)",
+    "example": "إجمالي مبيعات المتجر 150,000 ريال ÷ مجموع صرف (Meta + TikTok + Snap + Google) 30,000 ريال = 5.0X.",
+    "lessonId": "ga-5-1"
+  },
+  {
+    "id": "cvr",
+    "name": "CVR (Conversion Rate)",
+    "arName": "معدل التحويل للشراء",
+    "category": "أداء المتجر",
+    "formula": "CVR (%) = (Purchases ÷ Store Visits) × 100",
+    "example": "1,000 زيارة للمتجر نتج عنها 30 طلب شراء ⬅ CVR = 3.0%.",
+    "lessonId": "inst-03"
+  },
+  {
+    "id": "ctr",
+    "name": "CTR (Click-Through Rate)",
+    "arName": "نسبة النقر إلى الظهور",
+    "category": "جاذبية الإعلان",
+    "formula": "CTR (%) = (Clicks ÷ Impressions) × 100",
+    "example": "20,000 ظهور حققت 400 نقرة رابط ⬅ CTR = 2.0%.",
+    "lessonId": "inst-02"
+  },
+  {
+    "id": "cpm",
+    "name": "CPM (Cost Per Mille)",
+    "arName": "تكلفة الألف ظهور",
+    "category": "تكلفة الوصول",
+    "formula": "CPM = (Ad Spend ÷ Impressions) × 1,000",
+    "example": "صرف 600 ريال وجلب 30,000 ظهور ⬅ CPM = 20 ريال.",
+    "lessonId": "inst-02"
+  },
+  {
+    "id": "cpc",
+    "name": "CPC (Cost Per Click)",
+    "arName": "تكلفة النقرة الواحدة",
+    "category": "تكلفة الزيارة",
+    "formula": "CPC = Ad Spend ÷ Link Clicks",
+    "example": "صرف 600 ريال وجلب 400 نقرة ⬅ CPC = 1.50 ريال.",
+    "lessonId": "inst-02"
+  },
+  {
+    "id": "aov",
+    "name": "AOV (Average Order Value)",
+    "arName": "متوسط قيمة الطلب",
+    "category": "قيمة السلة",
+    "formula": "AOV = Total Revenue ÷ Total Orders",
+    "example": "مبيعات بقيمة 45,000 ريال من 150 طلب ⬅ AOV = 300 ريال.",
+    "lessonId": "inst-03"
+  },
+  {
+    "id": "hook_rate",
+    "name": "Hook Rate (3s Thumb-Stop)",
+    "arName": "معدل خطف الانتباه (أول 3 ثوانٍ)",
+    "category": "تشخيص الفيديو",
+    "formula": "Hook Rate (%) = (3-Second Video Plays ÷ Impressions) × 100",
+    "example": "50,000 ظهور مع 15,000 مشاهدة 3 ثوانٍ ⬅ Hook Rate = 30% (ممتاز).",
+    "lessonId": "inst-04"
+  },
+  {
+    "id": "hold_rate",
+    "name": "Hold Rate",
+    "arName": "معدل الاحتفاظ بالمشاهد",
+    "category": "تشخيص الفيديو",
+    "formula": "Hold Rate (%) = (ThruPlays ÷ 3-Second Video Plays) × 100",
+    "example": "15,000 مشاهدة 3 ثوانٍ مع 4,500 مشاهدة ThruPlay ⬅ Hold Rate = 30% (ممتاز).",
+    "lessonId": "inst-04"
+  },
+  {
+    "id": "ltv_cac",
+    "name": "LTV / CAC Ratio",
+    "arName": "نسبة قيمة العميل الدائمة إلى تكلفة اكتسابه",
+    "category": "النمو والسكيلنج",
+    "formula": "LTV = AOV × Repeat Orders × Gross Margin % · Ratio = LTV ÷ CAC",
+    "example": "عميل يحقق ربحاً تراكمياً 240 ريال وتكلفة جلبه 60 ريال ⬅ النسبة 4.0:1 (صحية جداً للتوسع).",
+    "lessonId": "inst-13"
+  }
+]

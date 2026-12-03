@@ -15,7 +15,7 @@ export default function AdsSimulator() {
   const [bidStrategy, setBidStrategy] = useState('HIGHEST_VOLUME');
 
   // Ad Set State
-  const [adsetName, setAdsetName] = useState('جمهور مهتم بالتسوق والموضة - مصر');
+  const [adsetName, setAdsetName] = useState('جمهور مهتم بالتسوق والموضة - السعودية');
   const [conversionLocation, setConversionLocation] = useState('WEBSITE'); // 'WEBSITE', 'MESSAGING', 'LEAD_FORMS'
   const [performanceGoal, setPerformanceGoal] = useState('MAXIMIZE_CONVERSIONS');
   const [attribution, setAttribution] = useState('7_DAY_CLICK_1_DAY_VIEW');
@@ -27,7 +27,7 @@ export default function AdsSimulator() {
 
   // Ad Creative State
   const [adName, setAdName] = useState('فيديو العرض الصيفي V1 - خصم 30%');
-  const [primaryText, setPrimaryText] = useState('بتدور على حذاء جلد طبيعي مريح للشغل ومناسب للمشي الطويل؟ عرض الصيف وصل: خصم 30% + شحن مجاني لأي مكان في مصر لأول 50 عميل فقط!');
+  const [primaryText, setPrimaryText] = useState('تبحث عن حذاء جلد طبيعي مريح للعمل ومناسب للمشي الطويل؟ عرض الموسم وصل: خصم 30% + شحن سريع مجاني داخل المملكة مع خيار الدفع عبر تمارا وتابي!');
   const [headline, setHeadline] = useState('حذاء الراحة الفاخر - ضمان استبدال سنتين');
   const [callToAction, setCallToAction] = useState('SHOP_NOW');
   const [previewPlatform, setPreviewPlatform] = useState('INSTAGRAM_FEED'); // 'INSTAGRAM_FEED', 'FACEBOOK_FEED', 'REELS'
@@ -170,7 +170,7 @@ export default function AdsSimulator() {
                 {isCBO && (
                   <div className="pt-3 border-t border-[#26262E] flex items-center gap-3">
                     <label className="text-xs font-bold text-[#A1A1AA] shrink-0">
-                      الميزانية اليومية (جنيه):
+                      الميزانية اليومية (ريال SAR):
                     </label>
                     <input
                       type="number"
